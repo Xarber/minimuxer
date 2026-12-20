@@ -23,7 +23,7 @@ public struct RPPairingFile: PairingFile {
     public let identifier: String
     public let publicKey: Data?
     public let privateKey: Data?
-    
+
     fileprivate static let requiredKeys: Set<String> = [
         "private_key",
         "public_key",
@@ -60,7 +60,7 @@ public struct LockdownPairingFile: PairingFile {
     public let hostCertificate: Data?
     public let rootCertificate: Data?
     public let deviceCertificate: Data?
-    
+
     fileprivate static let requiredKeys: Set<String> = [
         "WiFiMACAddress",
         "SystemBUID",
@@ -163,7 +163,7 @@ public enum PairingFileParser {
         case .unknown:
             throw PairingError.invalidPlist("Unknown pairing file format")
         }
-        
+
         let filteredPlist = plist.filter { allowedKeys.contains($0.key) }
         let filteredData = try PropertyListSerialization.data(
             fromPropertyList: filteredPlist,
@@ -171,9 +171,9 @@ public enum PairingFileParser {
             options: 0
         )
         guard let filteredContent = String(data: filteredData, encoding: .utf8) else {
-            throw PairingError.unreadable("UTF-8 encoding failed")  
+            throw PairingError.unreadable("UTF-8 encoding failed")
         }
-        
+
         switch mode {
             case .rppairing:
                 return try RPPairingFile(content: filteredContent, plist: filteredPlist, data: filteredData)
